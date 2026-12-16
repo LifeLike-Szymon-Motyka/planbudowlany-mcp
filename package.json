@@ -1,6 +1,6 @@
 {
   "name": "planbudowlany-mcp",
-  "version": "0.21.38",
+  "version": "0.21.39",
   "description": "MCP server for Plan Budowlany — manage construction project tasks, costs, issues and timeline from an LLM agent.",
   "type": "module",
   "bin": {
@@ -36,7 +36,7 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^3.23.8"
   },
   "devDependencies": {
