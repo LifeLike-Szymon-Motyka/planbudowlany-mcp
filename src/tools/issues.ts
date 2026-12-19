@@ -15,7 +15,7 @@ export function registerIssueTools(server: McpServer, api: ApiClient): void {
         'shows total vs. open issue counts. Optionally filter by report status or task.',
       inputSchema: {
         status: z.enum(['draft', 'published', 'archived']).optional(),
-        taskExternalId: z.string().uuid().optional(),
+        taskExternalId: z.guid().optional(),
         page: z.number().int().positive().optional(),
         pageSize: z.number().int().positive().max(100).optional()
       }
@@ -37,7 +37,7 @@ export function registerIssueTools(server: McpServer, api: ApiClient): void {
     {
       title: 'Get issue report',
       description: 'Returns one issue report in full, including every individual issue with its severity and status.',
-      inputSchema: { reportExternalId: z.string().uuid() }
+      inputSchema: { reportExternalId: z.guid() }
     },
     async (a) => api.get<IssueReportDetail>(`/user/issuereports/${a.reportExternalId as string}`)
   )
@@ -52,8 +52,8 @@ export function registerIssueTools(server: McpServer, api: ApiClient): void {
         'title is always required. description is optional — omitting it or passing null clears the existing description. ' +
         'To preserve the current description, fetch it with get_issue first and pass it here.',
       inputSchema: {
-        reportExternalId: z.string().uuid(),
-        issueExternalId: z.string().uuid(),
+        reportExternalId: z.guid(),
+        issueExternalId: z.guid(),
         title: z.string().min(1).max(300),
         description: z.string().max(2000).nullish()
       }

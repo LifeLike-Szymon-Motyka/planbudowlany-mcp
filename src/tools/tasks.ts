@@ -39,7 +39,7 @@ export function registerTaskTools(server: McpServer, api: ApiClient): void {
     {
       title: 'Get task',
       description: 'Returns one main task in full detail, including its subtasks and dependency task IDs.',
-      inputSchema: { taskExternalId: z.string().uuid().describe('The task externalId') }
+      inputSchema: { taskExternalId: z.guid().describe('The task externalId') }
     },
     async (a) => api.get<MainTaskDetail>(`/user/task/${a.taskExternalId as string}`)
   )
@@ -60,7 +60,7 @@ export function registerTaskTools(server: McpServer, api: ApiClient): void {
         dueDate: z.string().optional().describe('ISO-8601 date'),
         beginDate: z.string().optional().describe('ISO-8601 date'),
         endDate: z.string().optional().describe('ISO-8601 date'),
-        categoryExternalId: z.string().uuid().optional()
+        categoryExternalId: z.guid().optional()
       }
     },
     async (a) => api.post<{ externalId: string; title: string }>('/user/task', a)
@@ -75,7 +75,7 @@ export function registerTaskTools(server: McpServer, api: ApiClient): void {
         'Changes a main task status. Set cascadeToSubtasks=true to also mark all subtasks done when ' +
         'moving the task to "done".',
       inputSchema: {
-        taskExternalId: z.string().uuid(),
+        taskExternalId: z.guid(),
         status: STATUS,
         cascadeToSubtasks: z.boolean().optional()
       }
@@ -91,7 +91,7 @@ export function registerTaskTools(server: McpServer, api: ApiClient): void {
       title: 'Create subtask',
       description: 'Creates a subtask under an existing main task. "parentTaskExternalId" and "title" are required.',
       inputSchema: {
-        parentTaskExternalId: z.string().uuid(),
+        parentTaskExternalId: z.guid(),
         title: z.string().min(1).max(300),
         description: z.string().optional(),
         notes: z.string().optional(),
