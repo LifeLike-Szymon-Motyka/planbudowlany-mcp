@@ -15,7 +15,7 @@ export function registerCostTools(server: McpServer, api: ApiClient): void {
       description:
         'Lists cost items. Without taskExternalId returns all costs in the project; with it, only costs ' +
         'attached to that task.',
-      inputSchema: { taskExternalId: z.string().uuid().optional().describe('Filter to one task') }
+      inputSchema: { taskExternalId: z.guid().optional().describe('Filter to one task') }
     },
     async (a) =>
       a.taskExternalId
@@ -50,7 +50,7 @@ export function registerCostTools(server: McpServer, api: ApiClient): void {
         name: z.string().min(1).max(200),
         amount: z.number().positive(),
         currency: CURRENCY,
-        mainTaskExternalId: z.string().uuid().describe('REQUIRED — the task this cost belongs to'),
+        mainTaskExternalId: z.guid().describe('REQUIRED — the task this cost belongs to'),
         paid: z.boolean().optional().describe('Whether the cost is already paid (default false)'),
         description: z.string().max(1000).optional(),
         link: z.string().max(500).optional()
